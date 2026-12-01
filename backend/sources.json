@@ -1,0 +1,35 @@
+{
+  "sources": [
+    {
+      "name": "Infopark",
+      "type": "html",
+      "url": "https://infopark.in/companies-job",
+      "enabled": true,
+      "company": "Infopark company",
+      "location": "Kochi, Kerala",
+      "max_pages": 30,
+      "selectors": {
+        "items": "tbody tr",
+        "title": "td:nth-child(2)",
+        "company": "td:nth-child(3)",
+        "location": "",
+        "description": "",
+        "link": "a"
+      }
+    },
+    {
+      "name": "Technopark",
+      "type": "technopark",
+      "url": "https://technopark.in/job-search",
+      "enabled": true,
+      "location": "Trivandrum, Kerala",
+      "max_pages": 1
+    },
+    {
+      "name": "Cyberpark",
+      "type": "html",
+      "url": "https://cyberparks.in/careers/",
+      "enabled": false
+    }
+  ]
+}

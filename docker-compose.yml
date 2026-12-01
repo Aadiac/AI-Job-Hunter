@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: job-agent-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: jobagent
+      POSTGRES_USER: jobagent
+      POSTGRES_PASSWORD: change_this_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - jobagent_data:/var/lib/postgresql/data
+volumes:
+  jobagent_data:

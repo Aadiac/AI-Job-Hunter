@@ -1,0 +1,78 @@
+AI Job Application Agent - How to Run
+====================================
+
+1. Backend setup
+----------------
+cd backend
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# macOS/Linux:
+source .venv/bin/activate
+pip install -r requirements.txt
+# Optional: install Playwright for JS-heavy sites (not required)
+# playwright install chromium
+
+2. Configure backend/.env
+-------------------------
+DATABASE_URL=sqlite:///./job_agent.db
+BACKEND_CORS_ORIGINS=http://localhost:5173
+
+# LLM (optional; Ollama example)
+OPENAI_API_KEY=ollama
+OPENAI_BASE_URL=http://localhost:11434/v1
+OPENAI_MODEL=llama3.2:latest
+
+# Your details for email drafts
+APPLICANT_NAME=Your Name
+APPLICANT_EMAIL=you@example.com
+APPLICANT_PHONE=7356095837
+APPLICANT_WEBSITE=https://aadith-suresh.vercel.app/
+
+2.5 Docker database (optional)
+-------------------------
+Start PostgreSQL:
+docker compose up -d db
+Stop:
+docker compose down
+Stop and remove data volume:
+docker compose down -v
+
+If using Docker DB, set in backend/.env:
+DATABASE_URL=postgresql+psycopg2://jobagent:change_this_password@localhost:5432/jobagent
+
+3. Configure sources
+--------------------
+Edit backend/sources.json (list or {"sources":[...]}).
+
+4. Start backend
+----------------
+cd backend
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+Health: http://localhost:8000/api/health
+
+5. Frontend setup
+-----------------
+cd frontend
+npm install
+npm run dev
+Open: http://localhost:5173
+
+6. Gmail (optional)
+-------------------
+Place Google OAuth Desktop client JSON at:
+backend/credentials.json
+Then in the app click "Connect Gmail" and complete consent.
+token.json will be created automatically.
+
+7. Usage
+--------
+- Upload resume PDF in the app.
+- Configure sources in backend/sources.json.
+- Click "Scan jobs".
+- Review jobs, generate email drafts, create Gmail drafts or send (Auto mode).
+
+Notes
+-----
+- Backend health endpoint is /api/health (also /health).
+- Do not commit .env, credentials.json, token.json, uploaded resumes, or DB files.

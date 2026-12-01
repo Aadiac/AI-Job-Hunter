@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+job_agent.db
+uploads/
+credentials.json
+token.json

@@ -1,0 +1,11 @@
+.env
+**/.venv/
+**/__pycache__/
+**/node_modules/
+backend/job_agent.db
+backend/uploads/
+backend/credentials.json
+backend/token.json
+dist/
+
+
